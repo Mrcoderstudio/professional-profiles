@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Professional Practices — Assignment Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F5F8;
+    --bg-accent:#EAF0F6;
+    --surface:#FFFFFF;
+    --surface-2:#EEF2F7;
+    --surface-3:#F8FAFC;
+    --ink:#0E1E33;
+    --ink-2:#475569;
+    --ink-3:#7C8A9E;
+    --line:#E1E8F0;
+    --line-strong:#CBD8E6;
+    --navy:#0F2340;
+    --navy-2:#1A365E;
+    --accent:#0F766E;
+    --accent-soft:#E6F4F1;
+    --fiverr:#1DBF73;
+    --fiverr-dark:#0E7A4A;
+    --linkedin:#0A66C2;
+    --upwork:#14A800;
+    --radius:20px;
+    --shadow-sm:0 1px 3px rgba(15,35,64,.06), 0 4px 14px rgba(15,35,64,.05);
+    --shadow:0 12px 32px rgba(15,35,64,.09), 0 2px 8px rgba(15,35,64,.06);
+    --shadow-lg:0 18px 44px rgba(15,35,64,.12), 0 4px 12px rgba(15,35,64,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A111F;
+      --bg-accent:#0E1A2E;
+      --surface:#111C2E;
+      --surface-2:#16243A;
+      --surface-3:#0F1B2E;
+      --ink:#F1F5F9;
+      --ink-2:#CBD5E1;
+      --ink-3:#94A3B8;
+      --line:#1E344D;
+      --line-strong:#2A4A6B;
+      --navy:#EAF0F8;
+      --accent-soft:#0B2E2A;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+      --shadow:0 12px 32px rgba(0,0,0,.38);
+      --shadow-lg:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"DM Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -120px, var(--bg-accent) 0%, transparent 62%),
+      var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:8px;
+  }
+  button,[role="button"]{min-height:44px}
+
+  .wrap{max-width:760px;margin:0 auto;padding:30px 20px 48px}
+
+  /* Top bar */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  .course{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    padding:8px 12px;border-radius:999px;line-height:1.3;
+  }
+  .course::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px}
+  .date{font-size:13px;color:var(--ink-3);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+
+  /* Hero */
+  .hero{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:30px 28px 26px;
+    box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,#0F2340 0%, #0F766E 52%, #1DBF73 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;top:-70px;right:-70px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 68%);
+    pointer-events:none;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero::before{background:linear-gradient(90deg,#38BDF8,#2DD4BF,#1DBF73)}
+  }
+  .identity{display:flex;gap:20px;align-items:flex-start;position:relative;z-index:1}
+  .avatar{
+    width:72px;height:72px;flex:0 0 72px;border-radius:18px;
+    background:linear-gradient(145deg,#16305A,#0F2340);
+    color:#fff;
+    display:grid;place-items:center;
+    font-family:"DM Serif Display", serif;font-size:29px;letter-spacing:.02em;
+    box-shadow:0 10px 22px rgba(15,35,64,.22), inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  @media (prefers-color-scheme: dark){ .avatar{background:linear-gradient(145deg,#24507F,#162F52);color:#E0F2FE} }
+  .identity h1{
+    margin:1px 0 5px;font-family:"DM Serif Display", Georgia, serif;
+    font-size:36px;line-height:1.02;font-weight:400;letter-spacing:-.01em;color:var(--ink);
+  }
+  .role{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35;max-width:520px}
+  .meta{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+  .meta strong{color:var(--ink);font-weight:700}
+
+  .divider{height:1px;background:var(--line);margin:22px 0 0;position:relative;z-index:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .chip{
+    font-size:12.5px;font-weight:600;padding:8px 11px;border-radius:999px;
+    background:var(--surface-3);border:1px solid var(--line);color:var(--ink-2);
+  }
+  .chip.dot{color:var(--ink);border-color:color-mix(in srgb, #22C55E 32%, var(--line));background:color-mix(in srgb, #22C55E 7%, var(--surface))}
+  .chip.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#22C55E;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
+
+  .hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:0 20px;border-radius:13px;font-weight:700;font-size:14.5px;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(15,35,64,.18)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(15,35,64,.2)}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#E2E8F0;color:#0F172A;box-shadow:none} }
+  .btn-primary:active{transform:scale(.98)}
+  .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+  .btn-secondary:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+  .btn-secondary:active{transform:scale(.98)}
+
+  /* Sections */
+  .section{margin-top:32px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}
+  .section-head h2{
+    margin:0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-head h2::after{content:"";width:28px;height:2px;border-radius:2px;background:var(--accent);display:inline-block}
+  .section-head span{font-size:13px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+
+  .portfolio-card{
+    display:flex;gap:18px;align-items:center;
+    background:linear-gradient(135deg,#13294B 0%, #0F2340 58%, #0D2B2A 130%);
+    color:#fff;border-radius:22px;padding:22px;
+    box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.09);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .portfolio-card:hover{transform:translateY(-2px)}
+  @media (prefers-color-scheme: dark){ .portfolio-card{background:linear-gradient(135deg,#17355E,#122740 60%,#0E2E2B);border-color:#23436B} }
+  .portfolio-card .icon-box{
+    width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:rgba(255,255,255,.11);
+    display:grid;place-items:center;border:1px solid rgba(255,255,255,.16)
+  }
+  .portfolio-card h3{margin:0;font-size:17.5px;line-height:1.2;letter-spacing:-.01em}
+  .portfolio-card p{margin:5px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+  .portfolio-card .url{font-size:12.5px;color:#7DD3FC;font-weight:700;word-break:break-all;margin-top:7px;display:block;letter-spacing:.01em}
+  .arrow{
+    margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#fff;color:#0F2340;
+    display:grid;place-items:center;font-weight:800;font-size:17px;
+    transition:transform .18s ease;
+  }
+  .portfolio-card:hover .arrow{transform:translateX(2px)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .identity{flex-direction:column;gap:16px}
+    .identity h1{font-size:32px}
+    .hero{padding:26px 20px 22px}
+    .wrap{padding:22px 14px 40px}
+    .gig{flex-wrap:wrap}
+    .gig-btn{margin-left:50px}
+  }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;display:flex;gap:15px;align-items:flex-start;box-shadow:var(--shadow-sm);
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;position:relative;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .brand{
+    width:50px;height:50px;flex:0 0 50px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;
+    box-shadow:0 6px 14px rgba(15,23,42,.14);
+  }
+  .brand.linkedin{background:var(--linkedin)}
+  .brand.github{background:#111827}
+  @media (prefers-color-scheme: dark){ .brand.github{background:#F1F5F9;color:#111827} }
+  .brand.upwork{background:var(--upwork)}
+  .brand.fiverr{background:var(--fiverr);color:#052E1B}
+  .card h3{margin:1px 0 3px;font-size:15.5px;line-height:1.2;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .card .link{margin-top:7px;font-size:12px;font-weight:600;color:var(--ink-3);word-break:break-all;line-height:1.4;display:block}
+  .card .open{margin-top:11px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink)}
+  .card .open i{font-style:normal;opacity:.55;transition:transform .15s ease, opacity .15s ease}
+  .card:hover .open i{transform:translate(1px,-1px);opacity:.9}
+
+  /* Fiverr gigs */
+  .gigs{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .gigs-head{padding:18px 20px;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .gigs-head .brand{width:46px;height:46px;flex-basis:46px;border-radius:12px}
+  .gigs-head h3{margin:0;font-size:16.5px;letter-spacing:-.01em}
+  .gigs-head p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+  .gigs-head .badge{
+    margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    color:var(--fiverr-dark);background:color-mix(in srgb, var(--fiverr) 13%, transparent);
+    border:1px solid color-mix(in srgb, var(--fiverr) 30%, transparent);
+    padding:6px 9px;border-radius:999px;white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ .gigs-head .badge{color:#6EE7B7} }
+  .gig{
+    display:flex;gap:15px;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line);
+    transition:background .15s ease;
+  }
+  .gig:hover{background:var(--surface-3)}
+  .gig:last-child{border-bottom:0}
+  .gig-num{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#ECFDF5;color:#047857;
+    border:1px solid #A7F3D0;display:grid;place-items:center;font-weight:800;font-size:14.5px;
+  }
+  @media (prefers-color-scheme: dark){ .gig-num{background:#052E22;color:#6EE7B7;border-color:#065F46} }
+  .gig-main{flex:1;min-width:0}
+  .gig-main h4{margin:0;font-size:15.5px;line-height:1.25;letter-spacing:-.01em}
+  .gig-main p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .gig-btn{
+    flex:0 0 auto;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--surface);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;
+    transition:border-color .15s ease, background .15s ease, transform .15s ease;white-space:nowrap;
+  }
+  .gig-btn:hover{border-color:var(--fiverr);background:color-mix(in srgb, var(--fiverr) 8%, var(--surface));transform:translateY(-1px)}
+  .gig-btn:active{transform:scale(.98)}
+
+  .footer{
+    margin-top:36px;text-align:center;color:var(--ink-3);font-size:12.5px;line-height:1.7;padding:20px 12px 0;
+    border-top:1px solid var(--line);
+  }
+  .footer b{color:var(--ink-2)}
+  .footer .name{color:var(--ink);font-weight:700}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;transition:.25s;
+    background:#0F172A;color:#fff;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;white-space:nowrap;max-width:calc(100vw - 32px);
+  }
+  @media (prefers-color-scheme: dark){ .toast{background:#E2E8F0;color:#0F172A} }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="topbar">
+    <span class="course">Professional Practices &bull; Assignment</span>
+    <span class="date">December 2026</span>
+  </div>
+
+  <!-- Identity -->
+  <section class="hero" aria-label="Student profile">
+    <div class="identity">
+      <div class="avatar" aria-hidden="true">MY</div>
+      <div>
+        <h1>Muhammad Younas</h1>
+        <div class="role">Python &amp; Flask Developer — Web Development &amp; AI Chatbots</div>
+        <p class="meta">
+          <strong>BS Software Engineering</strong> &bull; 5th Semester<br>
+          The Islamia University of Bahawalpur<br>
+          Bahawalpur, Punjab, Pakistan
+        </p>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="chips" aria-label="Highlights">
+      <span class="chip dot">Available for projects</span>
+      <span class="chip">Flask &bull; Python &bull; Web Apps</span>
+      <span class="chip">AI Chatbot &amp; Voice Agent</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://muhammad-younas-dev.netlify.app" target="_blank" rel="noopener">View Portfolio &#8599;</a>
+      <button class="btn btn-secondary" id="copyAllBtn" type="button">Copy All Links</button>
+    </div>
+  </section>
+
+  <!-- Portfolio featured -->
+  <section class="section" aria-label="Portfolio">
+    <div class="section-head"><h2>Portfolio</h2><span>Live projects &amp; work</span></div>
+    <a class="portfolio-card" href="https://muhammad-younas-dev.netlify.app" target="_blank" rel="noopener">
+      <span class="icon-box" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" stroke="white" stroke-width="1.6"/></svg>
+      </span>
+      <span>
+        <h3>Personal Portfolio Website</h3>
+        <p>Live projects, skills and client work — including the WhatsApp AI Chatbot, ClinicDesk and more.</p>
+        <span class="url">muhammad-younas-dev.netlify.app</span>
+      </span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
+
+  <!-- Profiles -->
+  <section class="section" aria-label="Professional profiles">
+    <div class="section-head"><h2>Professional Profiles</h2><span>Click to open</span></div>
+    <div class="grid">
+
+      <a class="card" href="https://www.linkedin.com/in/muhammad-younas-670a97380" target="_blank" rel="noopener">
+        <span class="brand linkedin" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.16h4.52V23H.24V8.16ZM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34V8.16Z"/></svg>
+        </span>
+        <span>
+          <h3>LinkedIn</h3>
+          <p>Professional profile, education and experience.</p>
+          <span class="link">linkedin.com/in/muhammad-younas-670a97380</span>
+          <span class="open">Open Profile <i>&#8599;</i></span>
+        </span>
+      </a>
+
+      <a class="card" href="https://github.com/Code-art-by-younas" target="_blank" rel="noopener">
+        <span class="brand github" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.78.57 1.57 1.57 3.17 0 1.15-.01 2.08-.01 2.36 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </span>
+        <span>
+          <h3>GitHub</h3>
+          <p>Source code for all projects — Flask, Python and web apps.</p>
+          <span class="link">github.com/Code-art-by-younas</span>
+          <span class="open">Open GitHub <i>&#8599;</i></span>
+        </span>
+      </a>
+
+      <a class="card" href="https://www.upwork.com/freelancers/~01dcf97c251aa9860d" target="_blank" rel="noopener">
+        <span class="brand upwork" aria-hidden="true" style="font-size:13px;letter-spacing:-.02em">Up</span>
+        <span>
+          <h3>Upwork</h3>
+          <p>Freelance profile for Python, Flask and web development.</p>
+          <span class="link">upwork.com/freelancers/~01dcf97c251aa9860d</span>
+          <span class="open">Open Profile <i>&#8599;</i></span>
+        </span>
+      </a>
+
+      <a class="card" href="https://www.fiverr.com/m_younas723" target="_blank" rel="noopener">
+        <span class="brand fiverr" aria-hidden="true" style="font-family:Georgia,serif;font-size:20px;font-weight:900">fi</span>
+        <span>
+          <h3>Fiverr Profile</h3>
+          <p>All services in one place — four active gigs listed below.</p>
+          <span class="link">fiverr.com/m_younas723</span>
+          <span class="open">Open Profile <i>&#8599;</i></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Fiverr Gigs -->
+  <section class="section" aria-label="Fiverr gigs">
+    <div class="section-head"><h2>Fiverr Services</h2><span>4 Active Gigs</span></div>
+    <div class="gigs">
+      <div class="gigs-head">
+        <span class="brand fiverr" aria-hidden="true" style="font-family:Georgia,serif;font-size:19px;font-weight:900">fi</span>
+        <div>
+          <h3>Fiverr — m_younas723</h3>
+          <p>Click any gig to open it directly on Fiverr.</p>
+        </div>
+        <span class="badge">4 Active</span>
+      </div>
+
+      <div class="gig">
+        <span class="gig-num">1</span>
+        <div class="gig-main">
+          <h4>AI WhatsApp Chatbot</h4>
+          <p>Automated replies, business information and lead capture for customers on WhatsApp.</p>
+        </div>
+        <a class="gig-btn" href="http://www.fiverr.com/s/3A8gKNV" target="_blank" rel="noopener">View Gig &#8599;</a>
+      </div>
+
+      <div class="gig">
+        <span class="gig-num">2</span>
+        <div class="gig-main">
+          <h4>AI Voice Agent</h4>
+          <p>AI voice bot for calls, customer support and business automation.</p>
+        </div>
+        <a class="gig-btn" href="http://www.fiverr.com/s/r3x2md7" target="_blank" rel="noopener">View Gig &#8599;</a>
+      </div>
+
+      <div class="gig">
+        <span class="gig-num">3</span>
+        <div class="gig-main">
+          <h4>Business Website</h4>
+          <p>Professional, mobile-friendly website for businesses and services.</p>
+        </div>
+        <a class="gig-btn" href="http://www.fiverr.com/s/emdVkyD" target="_blank" rel="noopener">View Gig &#8599;</a>
+      </div>
+
+      <div class="gig">
+        <span class="gig-num">4</span>
+        <div class="gig-main">
+          <h4>Python Script / Flask App</h4>
+          <p>Custom Python scripts, Flask web apps, automation and API work. Available on the Fiverr profile.</p>
+        </div>
+        <a class="gig-btn" href="https://www.fiverr.com/m_younas723" target="_blank" rel="noopener">View on Profile &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer">
+    Submitted for <b>Professional Practices</b> — Ma'am Nosheen Munir<br>
+    <span class="name">Muhammad Younas</span> &bull; BS Software Engineering (5th Semester) &bull; The Islamia University of Bahawalpur
+  </p>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">All links copied</div>
+
+<script>
+  var allText = [
+    "Professional Practices Assignment — Profile Links",
+    "Submitted by: Muhammad Younas",
+    "BS Software Engineering (5th Semester), The Islamia University of Bahawalpur",
+    "",
+    "PORTFOLIO:",
+    "https://muhammad-younas-dev.netlify.app",
+    "",
+    "LINKEDIN:",
+    "https://www.linkedin.com/in/muhammad-younas-670a97380",
+    "",
+    "FIVERR PROFILE:",
+    "https://www.fiverr.com/m_younas723",
+    "",
+    "FIVERR GIGS:",
+    "1. AI WhatsApp Chatbot: http://www.fiverr.com/s/3A8gKNV",
+    "2. AI Voice Agent: http://www.fiverr.com/s/r3x2md7",
+    "3. Business Website: http://www.fiverr.com/s/emdVkyD",
+    "4. Python Script / Flask App: Available on my Fiverr profile (link above)",
+    "",
+    "UPWORK:",
+    "https://www.upwork.com/freelancers/~01dcf97c251aa9860d",
+    "",
+    "GITHUB:",
+    "https://github.com/Code-art-by-younas"
+  ].join("\n");
+
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  document.getElementById('copyAllBtn').addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(allText).then(function(){ showToast('All links copied'); }).catch(function(){ fallbackCopy(); });
+    } else { fallbackCopy(); }
+  });
+  function fallbackCopy(){
+    var ta = document.createElement('textarea');
+    ta.value = allText; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('All links copied'); } catch(e){ showToast('Copy failed — please copy the links above'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
